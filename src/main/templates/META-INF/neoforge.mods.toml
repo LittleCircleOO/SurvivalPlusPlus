@@ -72,6 +72,23 @@ versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
+# Rolling Gate：规则框架。build.66 起 SERVER_RULE_MANAGER 为公开 API（9e4d933 移除 RGAdditional），
+# 更旧的版本不支持规则类的动态注册，存在时必须满足该范围
+[[dependencies."${mod_id}"]]
+modId = "rolling_gate"
+type = "optional"
+versionRange = "[1.1.0+build.66,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Mekanism: Additions：可选，安装后才会注册苦力怕宝宝/末影人宝宝相关规则
+[[dependencies."${mod_id}"]]
+modId = "mekanismadditions"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
 # stop your mod loading on the server for example.
