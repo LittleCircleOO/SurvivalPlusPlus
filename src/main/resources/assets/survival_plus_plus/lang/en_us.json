@@ -31,6 +31,12 @@
   "survival_plus_plus.rolling_gate.rule.anti_ender_dragon_griefing": "Anti Ender Dragon Griefing",
   "survival_plus_plus.rolling_gate.rule.anti_ender_dragon_griefing.desc": "Anti ender dragon griefing",
 
+  "survival_plus_plus.rolling_gate.rule.anti_baby_creeper_griefing": "Anti Baby Creeper Griefing",
+  "survival_plus_plus.rolling_gate.rule.anti_baby_creeper_griefing.desc": "Anti baby creeper griefing (requires Mekanism: Additions)",
+
+  "survival_plus_plus.rolling_gate.rule.anti_baby_enderman_griefing": "Anti Baby Enderman Griefing",
+  "survival_plus_plus.rolling_gate.rule.anti_baby_enderman_griefing.desc": "Anti baby enderman griefing (requires Mekanism: Additions)",
+
   "survival_plus_plus.rolling_gate.rule.qnmd_lc": "Set LC value",
   "survival_plus_plus.rolling_gate.rule.qnmd_lc.desc": "What is the height value for setting the LC value",
 

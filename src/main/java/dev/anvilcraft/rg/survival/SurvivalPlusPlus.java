@@ -1,6 +1,7 @@
 package dev.anvilcraft.rg.survival;
 
 import com.mojang.logging.LogUtils;
+import dev.anvilcraft.rg.api.RGAdditional;
 import dev.anvilcraft.rg.survival.util.FastLeafDecayCallback;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.timers.TimerCallbacks;
@@ -18,6 +19,7 @@ public class SurvivalPlusPlus {
     @SuppressWarnings("unused")
     public SurvivalPlusPlus(@NotNull IEventBus modEventBus, @NotNull ModContainer modContainer) {
         TimerCallbacks.SERVER_CALLBACKS.register(new FastLeafDecayCallback.Serializer());
+        modContainer.registerExtensionPoint(RGAdditional.class, new SurvivalPlusPlusAdditional());
     }
 
     public static ResourceLocation of(String path) {

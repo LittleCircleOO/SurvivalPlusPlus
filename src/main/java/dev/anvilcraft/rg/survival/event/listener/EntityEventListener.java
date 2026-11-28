@@ -1,5 +1,6 @@
 package dev.anvilcraft.rg.survival.event.listener;
 
+import dev.anvilcraft.rg.survival.MekanismAdditionsServerRules;
 import dev.anvilcraft.rg.survival.SurvivalPlusPlus;
 import dev.anvilcraft.rg.survival.SurvivalPlusPlusServerRules;
 import dev.anvilcraft.rg.survival.event.EntityGetPistonBehaviourEvent;
@@ -12,9 +13,27 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 @EventBusSubscriber(modid = SurvivalPlusPlus.MOD_ID)
 public class EntityEventListener {
+    private static EntityType<?> babyCreeper;
+    private static EntityType<?> babyEnderman;
+
+    private static @Nullable EntityType<?> babyCreeper() {
+        if (babyCreeper == null) {
+            babyCreeper = EntityType.byString("mekanismadditions:baby_creeper").orElse(null);
+        }
+        return babyCreeper;
+    }
+
+    private static @Nullable EntityType<?> babyEnderman() {
+        if (babyEnderman == null) {
+            babyEnderman = EntityType.byString("mekanismadditions:baby_enderman").orElse(null);
+        }
+        return babyEnderman;
+    }
+
     @SubscribeEvent
     public static void onGetEntityPistonBehaviour(@NotNull EntityGetPistonBehaviourEvent event) {
         if (event.getReaction() == PushReaction.IGNORE) return;
@@ -44,7 +63,11 @@ public class EntityEventListener {
             }
         } else if (type == EntityType.ENDERMAN && SurvivalPlusPlusServerRules.antiEnderManGriefing) {
             event.setCanGrief(false);
+        } else if (MekanismAdditionsServerRules.antiBabyEndermanGriefing && type == babyEnderman()) {
+            event.setCanGrief(false);
         } else if (type == EntityType.ENDER_DRAGON && SurvivalPlusPlusServerRules.antiEnderDragonGriefing) {
+            event.setCanGrief(false);
+        } else if (MekanismAdditionsServerRules.antiBabyCreeperGriefing && type == babyCreeper()) {
             event.setCanGrief(false);
         }
     }
